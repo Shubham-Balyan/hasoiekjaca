@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML thead Guide - Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            overflow-x: hidden;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Animated background shapes */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(150px);
+            opacity: 0.7;
+            animation: float 20s infinite ease-in-out;
+            z-index: -1;
+        }
+
+        body::before {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 119, 247, 0.8) 0%, rgba(255, 119, 247, 0) 70%);
+            top: -200px;
+            left: -200px;
+        }
+
+        body::after {
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(120, 119, 255, 0.8) 0%, rgba(120, 119, 255, 0) 70%);
+            bottom: -300px;
+            right: -300px;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            33% {
+                transform: translate(100px, -100px) rotate(120deg);
+            }
+            66% {
+                transform: translate(-100px, 100px) rotate(240deg);
+            }
+        }
+
+        .floating-orbs {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.1));
+            filter: blur(40px);
+            animation: float-orb 25s infinite ease-in-out;
+        }
+
+        @keyframes float-orb {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(200px, -300px) scale(1.2);
+            }
+            50% {
+                transform: translate(-150px, 200px) scale(0.8);
+            }
+            75% {
+                transform: translate(300px, 100px) scale(1.1);
+            }
+        }
+
+        .orb:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 10%;
+            animation-duration: 30s;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 182, 193, 0.6), rgba(255, 182, 193, 0.1));
+        }
+
+        .orb:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            top: 60%;
+            right: 10%;
+            animation-duration: 35s;
+            animation-delay: 5s;
+            background: radial-gradient(circle at 30% 30%, rgba(173, 216, 230, 0.6), rgba(173, 216, 230, 0.1));
+        }
+
+        .orb:nth-child(3) {
+            width: 250px;
+            height: 250px;
+            bottom: 20%;
+            left: 30%;
+            animation-duration: 28s;
+            animation-delay: 10s;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 218, 185, 0.6), rgba(255, 218, 185, 0.1));
+        }
+
+        .slide {
+            width: min(960px, 95%);
+            min-height: 540px;
+            margin: 0 auto 40px;
+            padding: 60px;
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.1),
+                inset 0 2px 8px rgba(255, 255, 255, 0.2),
+                0 0 80px rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        /* Liquid glass effect on hover */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.1) 50%,
+                transparent 70%
+            );
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+            pointer-events: none;
+        }
+
+        .slide:hover::before {
+            transform: translateX(100%);
+        }
+
+        .slide:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.15),
+                inset 0 2px 8px rgba(255, 255, 255, 0.3),
+                0 0 100px rgba(255, 255, 255, 0.15);
+        }
+
+        /* Watermark for all slides */
+        .slide::after {
+            content: 'Made by Shubham Balyan';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 4rem;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.03);
+            white-space: nowrap;
+            pointer-events: none;
+            letter-spacing: 0.5rem;
+            z-index: 0;
+        }
+
+        .slide > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .slide h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #ffffff, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            text-shadow: 0 0 40px rgba(0, 255, 255, 0.5);
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.5));
+            }
+            to {
+                filter: drop-shadow(0 0 30px rgba(0, 255, 255, 0.8));
+            }
+        }
+
+        .slide h2 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.3));
+        }
+
+        .slide p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .slide ul {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.95);
+            margin-left: 30px;
+            line-height: 1.8;
+        }
+
+        .slide li {
+            margin-bottom: 12px;
+            list-style: none;
+            padding-left: 30px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .slide li:hover {
+            transform: translateX(10px);
+        }
+
+        .slide li:before {
+            content: "◆";
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #00ffff, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-top: 30px;
+            filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.4));
+        }
+
+        .code-block {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.3));
+            border-left: 4px solid;
+            border-image: linear-gradient(135deg, #00ffff, #ff00ff) 1;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #00ff88;
+            overflow-x: auto;
+            line-height: 1.4;
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 4px 20px rgba(0, 0, 0, 0.2),
+                inset 0 0 20px rgba(0, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .code-block:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 8px 30px rgba(0, 0, 0, 0.3),
+                inset 0 0 30px rgba(0, 255, 255, 0.2);
+        }
+
+        .comparison-box {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(255, 0, 255, 0.1));
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 15px;
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.1),
+                inset 0 2px 8px rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .comparison-box:hover {
+            transform: scale(1.02);
+            border-color: rgba(0, 255, 255, 0.5);
+            box-shadow: 
+                0 12px 40px rgba(0, 0, 0, 0.15),
+                inset 0 2px 8px rgba(255, 255, 255, 0.2);
+        }
+
+        .comparison-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .comparison-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .comparison-item strong {
+            background: linear-gradient(135deg, #00ffff, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.1rem;
+            filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.3));
+        }
+
+        .table-example {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 1rem;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .table-example thead {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.4), rgba(255, 0, 255, 0.2));
+        }
+
+        .table-example th {
+            padding: 15px;
+            text-align: left;
+            color: #ffffff;
+            font-weight: bold;
+            border-bottom: 2px solid rgba(0, 255, 255, 0.5);
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        .table-example td {
+            padding: 12px 15px;
+            color: rgba(255, 255, 255, 0.9);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .table-example tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        .table-example tbody tr:hover {
+            background: linear-gradient(90deg, rgba(0, 212, 255, 0.1), rgba(255, 0, 255, 0.1));
+            transform: scale(1.02);
+        }
+
+        .table-example tfoot {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 0, 255, 0.2));
+        }
+
+        .table-example tfoot td {
+            color: #ffff00;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .center {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.3), rgba(0, 255, 255, 0.3));
+            padding: 4px 10px;
+            border-radius: 5px;
+            color: #00ff88;
+            box-shadow: 
+                0 0 20px rgba(0, 255, 136, 0.3),
+                inset 0 0 10px rgba(0, 255, 136, 0.1);
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .highlight:hover {
+            transform: scale(1.05);
+            box-shadow: 
+                0 0 30px rgba(0, 255, 136, 0.5),
+                inset 0 0 15px rgba(0, 255, 136, 0.2);
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 5px 10px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .visible-watermark {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.5);
+            font-style: italic;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% {
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 40px 30px;
+            }
+            
+            .slide h1 {
+                font-size: 2.5rem;
+            }
+            
+            .slide h2 {
+                font-size: 1.8rem;
+            }
+            
+            .slide::after {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Additional glass effect for elements */
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.1),
+                inset 0 2px 8px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Animated particles */
+        .particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: particle-float 20s linear infinite;
+        }
+
+        @keyframes particle-float {
+            from {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Floating orbs for liquid effect -->
+<div class="floating-orbs">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+</div>
+
+<!-- Particles background -->
+<div class="particles" id="particles"></div>
+
+<!-- Slide 1: Title Slide -->
+<div class="slide center">
+    <h1>Understanding HTML &lt;thead&gt;</h1>
+    <p class="subtitle">Structure, Purpose & Best Practices</p>
+    <p style="margin-top: 50px; font-size: 1rem; color: rgba(255, 255, 255, 0.8);">Learn how to properly organize table headers</p>
+    <div class="visible-watermark">Made by Shubham Balyan</div>
+</div>
+
+<!-- Slide 2: What is thead - Part 1 -->
+<div class="slide">
+    <h2>What is &lt;thead&gt;? (Part 1)</h2>
+    <p>The <span class="highlight">&lt;thead&gt;</span> is an HTML tag that you use to mark and organize all the heading rows of a table in one single place. Think of it like putting a "header section" label on the top part of your table.</p>
+    <ul>
+        <li><strong>Groups Header Rows:</strong> It wraps one or more rows (&lt;tr&gt;) that contain your column titles or descriptions</li>
+        <li><strong>Contains Heading Cells:</strong> Inside &lt;thead&gt;, you use &lt;th&gt; cells (like "SNO", "SKILL", "DAYS") to define what each column means</li>
+        <li><strong>Tells the Browser:</strong> It clearly tells web browsers, search engines, and screen readers (for blind users) that "These rows at the top are the headers of this table"</li>
+    </ul>
+    <div class="visible-watermark">Made by Shubham Balyan</div>
+</div>
+
+<!-- Slide 2B: What is thead - Part 2 -->
+<div class="slide">
+    <h2>What is &lt;thead&gt;? (Part 2 - Continued)</h2>
+    <ul>
+        <li><strong>Works with Other Tags:</strong> It works together with &lt;tbody&gt; (the main data section) and &lt;tfoot&gt; (the footer/total section) to organize the entire table properly. These three work as a team!</li>
+        <li><strong>Semantic Meaning:</strong> It gives the table a clear, organized structure that everyone can understand. This means the meaning is clear and well-organized.</li>
+        <li><strong>Why It Matters:</strong> Proper organization helps browsers display your table correctly, helps search engines understand your content, and most importantly, helps disabled users with screen readers navigate your tables easily.</li>
+    </ul>
+    <div class="glass-card">
+        <p style="font-size: 1rem; color: rgba(255, 255, 255, 0.9);"><strong>Think of it this way:</strong> &lt;thead&gt; is like labeling the top section of a filing cabinet so you immediately know where the important information starts!</p>
+    </div>
+    <div class="visible-watermark">Made by Shubham Balyan</div>
+</div>
+
+<!-- Slide 3: The Job of &lt;thead&gt; in Code -->
+<div class="slide">
+    <h2>What Does &lt;thead&gt; Actually Do in Your Code?</h2>
+    <p><strong>Main Job:</strong> The &lt;thead&gt; tag acts like a container or box that wraps all your header rows together. It doesn't create the actual heading cells—that's what &lt;th&gt; does. Instead, &lt;thead&gt; just groups those rows and says "Hey, these rows are the headers!"</p>
+    <div class="code-block">
+&lt;table&gt;<br>
+&nbsp;&nbsp;&lt;thead&gt;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- Start of header section --&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;tr&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- A row in the header --&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;th&gt;Month&lt;/th&gt;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- First column heading --&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;th&gt;Savings&lt;/th&gt;&nbsp;&nbsp;&lt;!-- Second column heading --&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/tr&gt;<br>
+&nbsp;&nbsp;&lt;/thead&gt;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- End of header section --&gt;<br>
+&nbsp;&nbsp;&lt;tbody&gt;...&lt;/tbody&gt;&nbsp;&nbsp;&lt;!-- Data rows go here --&gt;<br>
+&lt;/table&gt;
+    </div>
+    <p><strong>Remember:</strong> &lt;thead&gt; is like the CONTAINER (the box), and &lt;th&gt; are like the LABELS (the text inside the box). You need BOTH for a proper table!</p>
+    <div class="visible-watermark">Made by Shubham Balyan</div>
+</div>
+
+<!-- Slide 4: Why is &lt;thead&gt; So Important? (Part 1) -->
+<div class="slide">
+    <h2>Why Should You Use &lt;thead&gt;? (Part 1 - Benefits)</h2>
+    <ul>
+        <li><strong>🎨 Easy Styling with CSS:</strong> When you use &lt;thead&gt;, you can style ALL your header rows at once using CSS. For example, you can make all headers have a blue background color or make the text bold without needing to style each cell individually. This saves a lot of time!</li>
+        <li><strong>♿ Helps People with Disabilities:</strong> Screen readers (special software that reads web pages aloud for blind users) can understand that these rows are headers and explain the table structure to users. This is super important!</li>
+        <li><strong>📄 Perfect for Printing:</strong> When someone prints a long table from your website, browsers can automatically repeat the header row at the top of each printed page. This makes reading much easier.</li>
+    </ul>
+    <div class="visible-watermark">Made by Shubham Balyan</div>
+</div>
+
+<!-- Slide 4B: Why is &lt;thead&gt; So Important? (Part 2) -->
+<div class="slide">
+    <h2>Why Should You Use &lt;thead&gt;? (Part 2 - More Benefits)</h2>
+    <ul>
+        <li><strong>📱 Scrollable Tables:</strong> Programmers can write JavaScript code to keep the header row visible at the top while users scroll down through all the data. The headers never disappear! This is really useful for big tables.</li>
+        <li><strong>💼 Organized and Professional:</strong> When you use &lt;thead&gt;, your HTML code is clean and easy to understand. Other developers looking at your code will immediately know where the headers are. Your code looks professional!</li>
+        <li><strong>🔍 Better for Search Engines:</strong> Search engines like Google understand your table better when you use &lt;thead&gt;. This helps your website rank better in search results. Google loves well-organized tables!</li>
+        <li><strong>🎯 Clear Structure:</strong> You immediately know where different parts of your table are. The header section is separate from the body and footer, making the entire table easier to manage and update.</li>
+    </ul>
+    <div class="visible-watermark">Made by Shubham Balyan</div>
+</div>
+
+<!-- Slide 5: Real Life Example: Monthly Savings Table -->
+<div class="slide">
+    <h2>Practical Example: A Real Savings Table with &lt;thead&gt;</h2>
+    <p style="font-size: 1.1rem; margin-bottom: 15px;">Below is a complete working example of a table with proper &lt;thead&gt;, &lt;tbody&gt;, and &lt;tfoot&gt; sections:</p>
+    <table class="table-example">
+        <thead>
+            <tr>
+                <th>Month</th>
+                <th>Savings (₹)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>January</td>
+                <td>1000</td>
+            </tr>
+            <tr>
+                <td>February</td>
+                <td>1500</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td>Total Saved</td>
+                <td>2500</td>
+            </tr>
+        </tfoot>
+    </table>
+    <p style="margin-top: 20px; font-size: 1.05rem;"><span class="highlight">&lt;thead&gt;</span> = The headers "Month" and "Savings" at the TOP | <span class="highlight">&lt;tbody&gt;</span> = All the monthly data in the MIDDLE | <span class="highlight">&lt;tfoot&gt;</span> = The total calculation at the BOTTOM</p>
+    <div class="visible-watermark">Made by Shubham Balyan</div>
+</div>
+
+<!-- Slide 6: Understanding the Difference: &lt;th&gt; vs &lt;thead&gt; -->
+<div class="slide">
+    <h2>What's the Difference Between &lt;th&gt; and &lt;thead&gt;?</h2>
+    <p style="margin-bottom: 15px;"><strong>This is a very common confusion!</strong> Let me explain it in the simplest way possible:</p>
+    <div class="comparison-box">
+        <div class="comparison-item">
+            <strong>&lt;th&gt; (Table Header Cell) - A SINGLE HEADING BOX:</strong><br>
+            This tag creates ONE individual cell (box) that contains a heading or label. It's like a single label on a shelf. For example, &lt;th&gt;Name&lt;/th&gt; is ONE header cell. It's what you see on the screen—the actual text "Name" in a cell. It automatically appears bold and centered.
+        </div>
+        <div class="comparison-item">
+            <strong>&lt;thead&gt; (Table Head Section) - A CONTAINER THAT HOLDS BOXES:</strong><br>
+            This tag creates a SECTION that wraps and groups multiple rows together. It's like a shelf that holds many labeled boxes. &lt;thead&gt; doesn't create any cells itself—it just says "Everything inside me is header information." It's invisible to the user but very important to the browser and search engines.
+        </div>
+    </div>
+    <p style="margin-top: 15px;"><strong>Simple Analogy:</strong> <span class="highlight">&lt;th&gt;</span> = A single LABEL on a bottle | <span class="highlight">&lt;thead&gt;</span> = The entire SHELF holding all the labeled bottles</p>
+    <div class="visible-watermark">Made by Shubham Balyan</div>
+</div>
+
+<!-- Slide 7: Why You CANNOT Use &lt;thead&gt; Instead of &lt;th&gt; (Part 1) -->
+<div class="slide">
+    <h2>Can You Replace &lt;th&gt; with &lt;thead&gt;? (Part 1)</h2>
+    <p style="margin-bottom: 15px;"><strong>Important:</strong> &lt;thead&gt; and &lt;th&gt; do completely different jobs. You NEED BOTH!</p>
+    <ul>
+        <li><strong>❌ &lt;thead&gt; Does NOT Create Cells:</strong> &lt;thead&gt; is just a container or box. It doesn't make any actual cells that you can see on the screen. It only groups rows together. Without &lt;th&gt;, there would be nothing to display! This is the biggest difference.</li>
+        <li><strong>❌ Screen Readers Cannot Understand Without &lt;th&gt;:</strong> Blind people use screen readers (software that reads web pages aloud). The screen reader needs &lt;th&gt; tags to understand which cells are headers. Without &lt;th&gt;, it treats everything as regular data cells.</li>
+        <li><strong>❌ No Automatic Bold Formatting:</strong> Web browsers automatically make &lt;th&gt; cells bold and centered. &lt;thead&gt; does nothing like this. If you only use &lt;thead&gt; with regular &lt;td&gt; cells, the headers won't look like headers at all!</li>
+    </ul>
+    <div class="visible-watermark">Made by Shubham Balyan</div>
+</div>
+
+<!-- Slide 7B: Why You CANNOT Use &lt;thead&gt; Instead of &lt;th&gt; (Part 2) -->
+<div class="slide">
+    <h2>Can You Replace &lt;th&gt; with &lt;thead&gt;? (Part 2)</h2>
+    <ul>
+        <li><strong>❌ Lost Connection Between Headers and Data:</strong> When you use &lt;th&gt;, computers can understand that a specific &lt;th&gt; is the header for specific &lt;td&gt; cells below it. Without &lt;th&gt;, the computer can't make this important connection between headers and data.</li>
+        <li><strong>❌ Breaks Accessibility and SEO:</strong> Search engines (like Google) and accessibility tools use &lt;th&gt; to understand your table. Without it, your table becomes useless for disabled users and search engines won't rank it properly.</li>
+        <li><strong>✅ The Right Way:</strong> Always use &lt;thead&gt; (to group the header section) TOGETHER WITH &lt;th&gt; tags (to mark individual header cells). They are a team that work together, not competitors!</li>
+    </ul>
+    <div class="glass-card">
+        <p style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.9);"><strong>Bottom Line:</strong> &lt;thead&gt; organizes the rows. &lt;th&gt; creates the visible header cells. You need BOTH for a proper, accessible, professional table!</p>
+    </div>
+    <div class="visible-watermark">Made by Shubham Balyan</div>
+</div>
+
+<!-- Slide 8: Complete Working Code Example with All Three Sections -->
+<div class="slide">
+    <h2>Full Table Code: &lt;thead&gt;, &lt;tbody&gt;, and &lt;tfoot&gt; Together</h2>
+    <p style="margin-bottom: 10px;"><strong>This is a complete, working example with explanations:</strong></p>
+    <div class="code-block" style="font-size: 0.85rem;">
+&lt;table border="1"&gt;<br>
+&nbsp;&nbsp;&lt;!-- START OF HEADER SECTION --&gt;<br>
+&nbsp;&nbsp;&lt;thead&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- Groups all header rows --&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;tr&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- One row for headers --&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;th&gt;S.No&lt;/th&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- Header cell 1 --&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;th&gt;Skill Name&lt;/th&gt;&nbsp;&nbsp;&lt;!-- Header cell 2 --&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;th&gt;Duration&lt;/th&gt;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- Header cell 3 --&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/tr&gt;<br>
+&nbsp;&nbsp;&lt;/thead&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- End of header section --&gt;<br>
+&nbsp;&nbsp;&lt;!-- START OF DATA SECTION --&gt;<br>
+&nbsp;&nbsp;&lt;tbody&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- Groups all data rows --&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;HTML Basics&lt;/td&gt;&lt;td&gt;4 weeks&lt;/td&gt;&lt;/tr&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;CSS Design&lt;/td&gt;&lt;td&gt;3 weeks&lt;/td&gt;&lt;/tr&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;JavaScript&lt;/td&gt;&lt;td&gt;6 weeks&lt;/td&gt;&lt;/tr&gt;<br>
+&nbsp;&nbsp;&lt;/tbody&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- End of data section --&gt;<br>
+&nbsp;&nbsp;&lt;!-- START OF FOOTER SECTION --&gt;<br>
+&nbsp;&nbsp;&lt;tfoot&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- Groups footer/total rows --&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;tr&gt;&lt;td colspan="2"&gt;Total Duration&lt;/td&gt;&lt;td&gt;13 weeks&lt;/td&gt;&lt;/tr&gt;<br>
+&nbsp;&nbsp;&lt;/tfoot&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- End of footer section --&gt;<br>
+&lt;/table&gt;
+    </div>
+    <p style="margin-top: 10px;"><strong>How it works:</strong> &lt;thead&gt; shows column names at the top → &lt;tbody&gt; shows the actual data → &lt;tfoot&gt; shows the summary at the bottom</p>
+    <div class="visible-watermark">Made by Shubham Balyan</div>
+</div>
+
+<!-- Slide 9: Summary - What You Need to Remember -->
+<div class="slide">
+    <h2>Quick Summary: The Most Important Things to Know</h2>
+    <ul>
+        <li><span class="highlight">&lt;thead&gt;</span> = A CONTAINER that groups and organizes all your header rows together. It's invisible but tells browsers "these are headers."</li>
+        <li><span class="highlight">&lt;th&gt;</span> = Individual HEADER CELLS that create the actual visible column titles. They appear bold and centered by default and tell screen readers what each column means.</li>
+        <li><span class="highlight">&lt;tbody&gt;</span> = A CONTAINER that groups all your main DATA ROWS together. This is where all your actual information goes (like January, February, HTML, CSS, etc.)</li>
+        <li><span class="highlight">&lt;tfoot&gt;</span> = A CONTAINER for your FOOTER or TOTAL ROWS. Use this for summary information like totals, averages, or final notes at the bottom of your table.</li>
+        <li><strong>GOLDEN RULE:</strong> Always use &lt;thead&gt; WITH &lt;th&gt; together! They work as a team. &lt;thead&gt; organizes the rows, and &lt;th&gt; marks the individual heading cells inside those rows.</li>
+        <li><strong>Why This Matters:</strong> Proper table structure makes your website accessible to all users (including blind users with screen readers), helps search engines like Google understand your content, and makes your code professional and easy to maintain.</li>
+    </ul>
+    <div class="visible-watermark">Made by Shubham Balyan</div>
+</div>
+  
+</body>
+</html>
